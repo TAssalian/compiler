@@ -1,8 +1,20 @@
 # Compiler
 
-A multi-pass compiler written in Python that translates a small, statically typed, object-oriented programming language into executable **Moon assembly**.
+A compiler written from scratch in Python that translates human-readable source code into executable instructions for a simulated computer.
 
-Built for Concordia University's **COMP 442 — Compiler Design**, the project explores how a high-level program becomes machine instructions: from recognizing source code and checking its meaning to allocating memory, generating assembly, and executing it on a simulated machine. The compiler is implemented from scratch using Python's standard library, without a parser generator or an existing compiler framework.
+## What does it do?
+
+A compiler acts as a translator between the programming languages developers use and the low-level instructions a computer's processor understands. For example, a statement like `write(2 + 3);` describes what a program should do. A compiler determines which machine instructions are needed to perform that calculation and display the result, while checking that the program follows the language's rules.
+
+This project accepts programs written in a small, statically typed, object-oriented language and translates them into **Moon assembly**. The generated instructions can then be executed using the included Moon simulator, taking a program from source code all the way to execution.
+
+## Why build a compiler?
+
+Compilers are fundamental to software development, yet much of what happens between writing code and running a program is hidden behind existing tools. The motivation behind this project is to understand that process by building the machinery from scratch, rather than treating the compiler as a black box.
+
+The project implements the major stages of compilation using only Python's standard library, without relying on a parser generator or an existing compiler framework. It explores the connection between programming languages and computer architecture: how source code is interpreted, how errors are detected, how data is arranged in memory, and how high-level instructions are translated into machine operations.
+
+Intermediate outputs make it possible to inspect each stage of the transformation, while the Moon simulator provides a tangible result: a program that actually runs.
 
 ## Features
 
@@ -11,8 +23,6 @@ Built for Concordia University's **COMP 442 — Compiler Design**, the project e
 - **Semantic analysis:** uses scoped symbol tables to resolve identifiers, validate types, check function signatures and calls, and detect invalid declarations and class relationships.
 - **Memory layout:** computes object sizes, array storage, stack frames, variable offsets, and space for function parameters, return values, and expression temporaries.
 - **Assembly generation:** emits Moon instructions for integer expressions, assignments, conditionals, loops, integer I/O, function calls, and array and object-member access.
-
-The Moon simulator assembles and runs the generated instructions, making it possible to go from a source file to an observable program result.
 
 ## How it works
 
@@ -133,6 +143,6 @@ For failed full compilations, inspect the diagnostic log; the corresponding asse
 ## Scope and limitations
 
 - The source language includes integer and floating-point types, arrays, functions, classes, and inheritance. The executable backend primarily targets integer operations: floating-point memory allocation exists, but floating-point literals and arithmetic are not fully implemented.
-- This is an educational compiler targeting the Moon instruction set, not a production compiler for a standardized language. It does not include a dedicated optimization pass.
+- The compiler targets the simulated Moon instruction set rather than a production CPU architecture. It does not include a dedicated optimization pass.
 
 The included Moon simulator and libraries are separate runtime tools, credited in their source files to Peter Grogono and Nagi B. F. Mikhail.
